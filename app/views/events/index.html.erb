@@ -1,0 +1,77 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="font-bold text-4xl">Billetto Events</h1>
+    <div class="flex gap-4">
+      <%= button_to "Sync Events", sync_events_path, method: :post, class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" %>
+      <% if clerk_authenticated? %>
+        <span class="text-green-600 py-2">Signed In ✓</span>
+      <% else %>
+        <span class="text-gray-600 py-2">Not Signed In</span>
+      <% end %>
+    </div>
+  </div>
+
+  <% if flash[:notice] %>
+    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
+
+  <% if flash[:alert] %>
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+      <%= flash[:alert] %>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% @events.each do |event| %>
+      <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
+        <% if event.image_url.present? %>
+          <%= image_tag event.image_url, alt: event.title, class: "w-full h-48 object-cover" %>
+        <% else %>
+          <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+            <span class="text-gray-400 text-lg">No Image</span>
+          </div>
+        <% end %>
+
+        <div class="p-6">
+          <h3 class="font-bold text-xl mb-2"><%= event.title %></h3>
+          <p class="text-gray-700 text-sm mb-4 line-clamp-3"><%= event.description %></p>
+          <p class="text-sm text-gray-600 mb-4">
+            <strong>Date:</strong> <%= event.start_date.strftime("%B %d, %Y at %I:%M %p") %>
+          </p>
+
+          <div class="border-t pt-4">
+            <div class="flex justify-between items-center mb-3">
+              <div>
+                <p class="text-sm font-semibold">Total Votes: <%= event.total_votes %></p>
+                <p class="text-xs text-gray-600">
+                  👍 <%= event.upvotes_count %> | 👎 <%= event.downvotes_count %>
+                </p>
+              </div>
+            </div>
+
+            <% if clerk_authenticated? %>
+              <div class="flex gap-2">
+                <%= button_to votes_path(event_id: event.id, vote_type: "upvote"), method: :post, class: "flex-1 bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" do %>
+                  👍 Upvote
+                <% end %>
+                <%= button_to votes_path(event_id: event.id, vote_type: "downvote"), method: :post, class: "flex-1 bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" do %>
+                  👎 Downvote
+                <% end %>
+              </div>
+            <% else %>
+              <p class="text-center text-gray-600 italic py-2">Sign in to vote</p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @events.empty? %>
+    <div class="text-center py-12">
+      <p class="text-gray-600 text-lg mb-4">No events found. Click "Sync Events" to fetch events from Billetto API.</p>
+    </div>
+  <% end %>
+</div>
