@@ -23,7 +23,8 @@ default: &default
 development:
   <<: *default
   database: billetto_events_app_development
-  host: localhost
+  # Use Unix socket instead of TCP to avoid password issues
+  # host: localhost
   username: <%= ENV.fetch("USER") { "postgres" } %>
 
   # The TCP port the server listens on. Defaults to 5432.
@@ -45,7 +46,8 @@ development:
 test:
   <<: *default
   database: billetto_events_app_test
-  host: localhost
+  # Use Unix socket instead of TCP to avoid password issues
+  # host: localhost
   username: <%= ENV.fetch("USER") { "postgres" } %>
 
 # As with config/credentials.yml, you never want to store sensitive information,
