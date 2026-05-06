@@ -42,8 +42,6 @@ gem "thruster", require: false
 
 # Rails Event Store for event-driven architecture
 gem "rails_event_store", "~> 2.15"
-gem "aggregate_root"
-gem "arkency-command_bus"
 
 # HTTP client for external API integration
 gem "httparty", "~> 0.22"

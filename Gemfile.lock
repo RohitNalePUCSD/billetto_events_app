@@ -453,8 +453,6 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
-  aggregate_root
-  arkency-command_bus
   bootsnap
   brakeman
   capybara (~> 3.40)
