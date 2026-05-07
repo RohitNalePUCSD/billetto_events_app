@@ -76,7 +76,7 @@ group :test do
   gem "capybara", "~> 3.40"
   gem "selenium-webdriver"
   gem "webmock", "~> 3.24"
-  gem "shoulda-matchers", "~> 6.4"
+  gem "shoulda-matchers", "~> 7.0"
   gem "database_cleaner-active_record"
 end
 
