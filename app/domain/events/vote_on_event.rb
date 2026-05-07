@@ -1,4 +1,6 @@
 # Self-executing command for voting on events
+require_relative 'domain_events'
+
 module Events
   class VoteOnEvent
     include Command::Executable
@@ -11,7 +13,7 @@ module Events
     validates :vote_type, inclusion: { in: %w[upvote downvote] }
 
     def call
-      raise ActiveModel::ValidationError, errors unless valid?
+      raise ActiveModel::ValidationError.new(self) unless valid?
 
       event = Event.find(event_id)
 
@@ -28,15 +30,22 @@ module Events
         # Publish domain event
         event_class = vote_type == "upvote" ? EventUpvoted : EventDownvoted
 
-        event_store.publish(
-          event_class.strict(
-            data: {
-              event_id: event.id,
-              vote_id: vote.id,
-              clerk_user_id: clerk_user_id
-            }
-          )
+        domain_event = event_class.strict(
+          data: {
+            event_id: event.id,
+            vote_id: vote.id,
+            clerk_user_id: clerk_user_id
+          }
         )
+
+        # Publish to all relevant streams
+        streams = domain_event.stream_names
+        event_store.publish(domain_event, stream_name: streams.first)
+
+        # Link to additional streams
+        streams[1..-1].each do |stream_name|
+          event_store.link([domain_event.event_id], stream_name: stream_name)
+        end
       end
     end
   end
