@@ -1,16 +1,24 @@
 # Billetto API adapter
 module Billetto
+  # Custom error classes
+  class Error < StandardError; end
+  class ApiError < Error; end
+  class AuthenticationError < Error; end
+  class NotFoundError < Error; end
+  class ValidationError < Error; end
+
   class Adapter
     include HTTParty
-    base_uri "https://api.billetto.com"
+    base_uri "https://billetto.dk"
 
-    def initialize(api_key:)
-      @api_key = api_key
+    def initialize(access_key_id:, access_key_secret:)
+      @access_key_id = access_key_id
+      @access_key_secret = access_key_secret
     end
 
     def fetch_events(page: 1, per_page: 20)
       response = self.class.get(
-        "/v3/events",
+        "/api/v3/organiser/events",
         headers: headers,
         query: { page: page, per_page: per_page }
       )
@@ -24,12 +32,13 @@ module Billetto
 
     private
 
-    attr_reader :api_key
+    attr_reader :access_key_id, :access_key_secret
 
     def headers
       {
-        "Authorization" => "Bearer #{api_key}",
-        "Content-Type" => "application/json"
+        "Api-Keypair" => "#{access_key_id}:#{access_key_secret}",
+        "Content-Type" => "application/json",
+        "Accept" => "application/json"
       }
     end
 
@@ -38,7 +47,7 @@ module Billetto
       when 200..299
         response.parsed_response
       when 401
-        raise AuthenticationError, "Invalid API key"
+        raise AuthenticationError, "Invalid API credentials"
       when 404
         raise NotFoundError, "Resource not found"
       when 400..499

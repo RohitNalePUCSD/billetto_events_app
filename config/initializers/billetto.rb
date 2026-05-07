@@ -1,8 +1,8 @@
 # Billetto API configuration
+# Now using ENV variables instead of Rails credentials for better security
 Rails.configuration.to_prepare do
-  api_key = Rails.application.credentials.dig(:billetto, :api_key) || ENV["BILLETTO_API_KEY"]
-
   Rails.configuration.billetto = Billetto::Adapter.new(
-    api_key: api_key || "dummy_key_for_development"
+    access_key_id: ENV.fetch("BILLETTO_ACCESS_KEY_ID"),
+    access_key_secret: ENV.fetch("BILLETTO_ACCESS_KEY_SECRET")
   )
 end
