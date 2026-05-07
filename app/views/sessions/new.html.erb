@@ -1,0 +1,259 @@
+<!-- Ultra Professional Login Page -->
+<div style="height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #FAFBFC; position: relative;">
+
+  <!-- Main Container - Centered -->
+  <div style="display: flex; align-items: center; justify-content: center; width: 100%; padding: 0 20px;">
+
+    <!-- Login Card -->
+    <div style="background: white; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 10px 40px rgba(0,0,0,0.08); overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; max-height: 85vh; border: 1px solid rgba(0,0,0,0.06); width: 100%; max-width: 1000px;">
+
+      <!-- Left Side - Brand & Illustration -->
+      <div style="background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); padding: 60px 50px; display: flex; flex-direction: column; justify-content: space-between; color: white; position: relative; overflow: hidden;">
+
+        <!-- Subtle Pattern Overlay -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.1; background-image: radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 80%, white 1px, transparent 1px); background-size: 50px 50px;"></div>
+
+        <!-- Header -->
+        <div style="position: relative; z-index: 1;">
+          <!-- Logo -->
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 48px;">
+            <div style="width: 48px; height: 48px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; border: 1px solid rgba(255,255,255,0.3);">
+              🎫
+            </div>
+            <div style="font-size: 24px; font-weight: 800; letter-spacing: -0.5px;">Billetto</div>
+          </div>
+
+          <!-- Title -->
+          <h2 style="font-size: 36px; font-weight: 800; margin: 0 0 16px 0; line-height: 1.2; letter-spacing: -1px;">
+            Join thousands of event enthusiasts
+          </h2>
+          <p style="font-size: 16px; line-height: 1.6; opacity: 0.9; margin: 0; max-width: 340px;">
+            Discover the best events in your area and vote for your favorites to help others find great experiences.
+          </p>
+        </div>
+
+        <!-- Stats/Features -->
+        <div style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);">
+            <div style="font-size: 32px; font-weight: 800; margin-bottom: 4px;">100+</div>
+            <div style="font-size: 13px; opacity: 0.9;">Active Events</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);">
+            <div style="font-size: 32px; font-weight: 800; margin-bottom: 4px;">24/7</div>
+            <div style="font-size: 13px; opacity: 0.9;">Live Voting</div>
+          </div>
+        </div>
+
+        <!-- Decorative Element -->
+        <div style="position: absolute; bottom: -60px; right: -60px; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%; filter: blur(60px);"></div>
+      </div>
+
+      <!-- Right Side - Login Form -->
+      <div style="padding: 60px 55px; display: flex; flex-direction: column; justify-content: center; background: white; overflow-y: auto;">
+
+        <!-- Header -->
+        <div style="margin-bottom: 36px;">
+          <h1 style="font-size: 28px; font-weight: 800; color: #0F172A; margin: 0 0 8px 0; letter-spacing: -0.5px;">
+            Sign in to your account
+          </h1>
+          <p style="color: #64748B; font-size: 15px; margin: 0; line-height: 1.5;">
+            Access your dashboard and start voting
+          </p>
+        </div>
+
+        <!-- Clerk Authentication -->
+        <div style="margin-bottom: 24px;">
+          <%= form_with url: verify_clerk_sessions_path, method: :post, local: true, html: { id: "clerk-form" } do |f| %>
+            <!-- Email Input -->
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; color: #334155; font-size: 14px; font-weight: 600; margin-bottom: 8px;">
+                Email address
+              </label>
+              <%= f.email_field :email,
+                  placeholder: "name@company.com",
+                  required: true,
+                  class: "email-input",
+                  style: "width: 100%; padding: 12px 14px; border: 1.5px solid #E2E8F0; border-radius: 8px; font-size: 15px; transition: all 0.2s; outline: none; background: white; color: #0F172A; font-family: inherit;" %>
+            </div>
+
+            <!-- Submit Button -->
+            <%= f.submit "Continue with Clerk",
+                class: "submit-btn",
+                style: "width: 100%; background: #667eea; color: white; font-weight: 600; padding: 13px; border: none; border-radius: 8px; cursor: pointer; font-size: 15px; transition: all 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.05);" %>
+          <% end %>
+
+          <!-- Security Note -->
+          <div style="margin-top: 16px; padding: 12px 14px; background: #F8FAFC; border-radius: 8px; border: 1px solid #E2E8F0;">
+            <div style="display: flex; align-items: start; gap: 10px;">
+              <span style="font-size: 16px; margin-top: 1px;">🔒</span>
+              <div style="flex: 1;">
+                <div style="font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 2px;">Secured by Clerk</div>
+                <div style="font-size: 12px; color: #64748B; line-height: 1.4;">Enterprise-grade authentication with SSL encryption and GDPR compliance</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div style="position: relative; margin: 28px 0; text-align: center;">
+          <div style="position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #E2E8F0;"></div>
+          <span style="position: relative; display: inline-block; background: white; padding: 0 12px; color: #94A3B8; font-size: 13px; font-weight: 500;">
+            Or for development
+          </span>
+        </div>
+
+        <!-- Test Mode -->
+        <div style="background: #FFFBEB; border: 1.5px solid #FDE68A; border-radius: 8px; padding: 16px;">
+          <div style="display: flex; align-items: start; gap: 12px;">
+            <div style="background: #FEF3C7; width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;">
+              🧪
+            </div>
+            <div style="flex: 1;">
+              <h3 style="font-size: 14px; font-weight: 700; color: #92400E; margin: 0 0 4px 0;">
+                Development Mode
+              </h3>
+              <p style="color: #B45309; font-size: 13px; margin: 0 0 12px 0; line-height: 1.4;">
+                Skip authentication for quick testing
+              </p>
+              <%= link_to sign_in_test_path,
+                  class: "test-btn",
+                  style: "display: inline-flex; align-items: center; gap: 6px; background: #F59E0B; color: white; font-weight: 600; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 13px; transition: all 0.2s;" do %>
+                <span>Quick Login</span>
+                <span style="font-size: 12px;">→</span>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+        <!-- Back Link -->
+        <div style="margin-top: 28px; text-align: center;">
+          <%= link_to root_path,
+              class: "back-link",
+              style: "color: #64748B; text-decoration: none; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s;" do %>
+            <span style="font-size: 16px;">←</span>
+            <span>Back to events</span>
+          <% end %>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Note - Centered at Bottom -->
+  <div style="position: absolute; bottom: 30px; left: 0; right: 0; text-align: center; color: #94A3B8; font-size: 13px;">
+    By signing in, you agree to our Terms of Service and Privacy Policy
+  </div>
+</div>
+
+<style>
+  /* Email Input Focus */
+  .email-input:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+  }
+
+  /* Submit Button Hover */
+  .submit-btn:hover {
+    background: #5568d3 !important;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3) !important;
+    transform: translateY(-1px);
+  }
+
+  .submit-btn:active {
+    transform: translateY(0);
+  }
+
+  /* Test Button Hover */
+  .test-btn:hover {
+    background: #EA580C !important;
+    transform: translateY(-1px);
+  }
+
+  /* Back Link Hover */
+  .back-link:hover {
+    color: #334155 !important;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 1024px) {
+    div[style*="max-width: 1000px"] {
+      grid-template-columns: 1fr !important;
+      max-width: 500px !important;
+    }
+
+    div[style*="max-width: 1000px"] > div:first-child {
+      padding: 45px 35px !important;
+    }
+
+    div[style*="max-width: 1000px"] > div:last-child {
+      padding: 45px 35px !important;
+    }
+
+    h1 {
+      font-size: 26px !important;
+    }
+
+    h2 {
+      font-size: 30px !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    div[style*="max-width: 1000px"] {
+      border-radius: 12px !important;
+      max-width: calc(100% - 20px) !important;
+    }
+
+    div[style*="max-width: 1000px"] > div {
+      padding: 35px 28px !important;
+    }
+
+    .email-input {
+      font-size: 16px !important;
+    }
+
+    div[style*="grid-template-columns: 1fr 1fr"] {
+      grid-template-columns: 1fr !important;
+      gap: 12px !important;
+    }
+
+    div[style*="position: absolute; bottom: 30px"] {
+      font-size: 12px !important;
+      padding: 0 20px;
+    }
+  }
+
+  /* Prevent body scroll */
+  body {
+    overflow: hidden;
+  }
+
+  /* Smooth scrollbar */
+  div[style*="overflow-y: auto"]::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  div[style*="overflow-y: auto"]::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  div[style*="overflow-y: auto"]::-webkit-scrollbar-thumb {
+    background: #E2E8F0;
+    border-radius: 3px;
+  }
+
+  div[style*="overflow-y: auto"]::-webkit-scrollbar-thumb:hover {
+    background: #CBD5E1;
+  }
+
+  /* Smooth transitions */
+  input, button, a {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Better font rendering */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+</style>
