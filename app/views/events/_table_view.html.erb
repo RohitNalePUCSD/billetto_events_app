@@ -1,0 +1,136 @@
+<div style="background: white; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); overflow: hidden; border: 3px solid #E2E8F0;">
+  <table style="width: 100%; border-collapse: collapse;">
+    <thead style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-bottom: 4px solid #667eea;">
+      <tr>
+        <th style="padding: 32px 36px; text-align: left; font-weight: 900; color: white; font-size: 20px; width: 40%; text-transform: uppercase; letter-spacing: 1px;">Event</th>
+        <th style="padding: 32px 36px; text-align: center; font-weight: 900; color: white; font-size: 20px; width: 15%; text-transform: uppercase; letter-spacing: 1px;">Date</th>
+        <th style="padding: 32px 36px; text-align: center; font-weight: 900; color: white; font-size: 20px; width: 10%; text-transform: uppercase; letter-spacing: 1px;">👍</th>
+        <th style="padding: 32px 36px; text-align: center; font-weight: 900; color: white; font-size: 20px; width: 10%; text-transform: uppercase; letter-spacing: 1px;">👎</th>
+        <th style="padding: 32px 36px; text-align: center; font-weight: 900; color: white; font-size: 20px; width: 10%; text-transform: uppercase; letter-spacing: 1px;">Total</th>
+        <th style="padding: 32px 36px; text-align: center; font-weight: 900; color: white; font-size: 20px; width: 15%; text-transform: uppercase; letter-spacing: 1px;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @events.any? %>
+        <% @events.each_with_index do |event, index| %>
+          <tr class="table-row" style="border-bottom: 3px solid #E2E8F0; <%= 'background: linear-gradient(135deg, #FAFBFC 0%, #F8FAFC 100%);' if index.even? %> transition: all 0.3s;">
+            <!-- Event Info -->
+            <td style="padding: 36px;">
+              <div style="display: flex; gap: 24px; align-items: center;">
+                <img src="<%= event.image_url %>" alt="<%= event.title %>" style="width: 140px; height: 140px; border-radius: 16px; object-fit: cover; border: 3px solid #E2E8F0; box-shadow: 0 4px 16px rgba(0,0,0,0.15);">
+                <div>
+                  <div style="font-weight: 900; color: #0F172A; margin-bottom: 10px; font-size: 22px; letter-spacing: -0.5px; line-height: 1.3;"><%= event.title %></div>
+                  <div style="font-size: 17px; color: #64748B; line-height: 1.6; font-weight: 500;"><%= event.description.truncate(100) %></div>
+                </div>
+              </div>
+            </td>
+
+            <!-- Date -->
+            <td style="padding: 24px; text-align: center;">
+              <div style="font-size: 16px; color: #0F172A; font-weight: 700; margin-bottom: 4px;">
+                <%= event.start_date.strftime("%b %d, %Y") %>
+              </div>
+              <div style="font-size: 14px; color: #64748B; font-weight: 600;">
+                <%= event.start_date.strftime("%I:%M %p") %>
+              </div>
+            </td>
+
+            <!-- Upvotes -->
+            <td style="padding: 24px; text-align: center;">
+              <span style="font-size: 28px; font-weight: 800; color: #16A34A;">
+                <%= event.upvotes_count %>
+              </span>
+            </td>
+
+            <!-- Downvotes -->
+            <td style="padding: 24px; text-align: center;">
+              <span style="font-size: 28px; font-weight: 800; color: #DC2626;">
+                <%= event.downvotes_count %>
+              </span>
+            </td>
+
+            <!-- Total -->
+            <td style="padding: 24px; text-align: center;">
+              <span style="display: inline-block; font-size: 28px; font-weight: 800; color: white; background: <%= event.total_votes >= 0 ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'linear-gradient(135deg, #DC2626 0%, #991B1B 100%)' %>; padding: 8px 16px; border-radius: 10px; box-shadow: 0 4px 12px <%= event.total_votes >= 0 ? 'rgba(102, 126, 234, 0.3)' : 'rgba(220, 38, 38, 0.3)' %>;">
+                <%= event.total_votes >= 0 ? '+' : '' %><%= event.total_votes %>
+              </span>
+            </td>
+
+            <!-- Actions -->
+            <td style="padding: 24px; text-align: center;">
+              <div style="display: flex; gap: 10px; justify-content: center;">
+                <% if clerk_authenticated? %>
+                  <%= link_to vote_path(event_id: event.id, vote_type: "upvote"), class: "table-upvote", style: "background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%); color: white; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-size: 16px; font-weight: 700; transition: all 0.3s; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);" do %>
+                    👍
+                  <% end %>
+                  <%= link_to vote_path(event_id: event.id, vote_type: "downvote"), class: "table-downvote", style: "background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); color: white; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-size: 16px; font-weight: 700; transition: all 0.3s; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);" do %>
+                    👎
+                  <% end %>
+                <% else %>
+                  <%= link_to sign_in_path, style: "background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 700; transition: all 0.3s; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);" do %>
+                    Sign In
+                  <% end %>
+                <% end %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="6" style="padding: 100px 40px; text-align: center; color: #94A3B8;">
+            <div style="font-size: 72px; margin-bottom: 24px;">🎫</div>
+            <div style="font-size: 28px; font-weight: 800; color: #0F172A; margin-bottom: 12px; letter-spacing: -0.5px;">No Events Found</div>
+            <div style="font-size: 17px; font-weight: 500; color: #64748B;">Try adjusting your filters or search terms</div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<style>
+  /* Table Row Hover */
+  .table-row:hover {
+    background: linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 100%) !important;
+    transform: scale(1.01);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  /* Button Hovers */
+  .table-upvote:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(34, 197, 94, 0.5) !important;
+  }
+
+  .table-downvote:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.5) !important;
+  }
+
+  /* Responsive Table */
+  @media (max-width: 1200px) {
+    table th,
+    table td {
+      padding: 18px !important;
+      font-size: 14px !important;
+    }
+
+    table td img {
+      width: 70px !important;
+      height: 70px !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    table {
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    table th,
+    table td {
+      padding: 12px !important;
+    }
+  }
+</style>

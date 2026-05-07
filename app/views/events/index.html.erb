@@ -1,77 +1,286 @@
-<div class="container mx-auto px-4 py-8">
-  <div class="flex justify-between items-center mb-8">
-    <h1 class="font-bold text-4xl">Billetto Events</h1>
-    <div class="flex gap-4">
-      <%= button_to "Sync Events", sync_events_path, method: :post, class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" %>
-      <% if clerk_authenticated? %>
-        <span class="text-green-600 py-2">Signed In ✓</span>
-      <% else %>
-        <span class="text-gray-600 py-2">Not Signed In</span>
-      <% end %>
+<div style="background: linear-gradient(to bottom, #FAFBFC 0%, #F1F5F9 100%); min-height: 100vh;">
+  <!-- Modern Header -->
+  <div style="background: white; border-bottom: 2px solid #E2E8F0; padding: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+    <div style="max-width: 1920px; margin: 0 auto; padding: 32px 60px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 28px;">
+        <!-- Left: Brand -->
+        <div>
+          <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px;">
+            <h1 style="font-size: 38px; font-weight: 800; color: #0F172A; margin: 0; letter-spacing: -1px;">
+              🎫 Billetto Events
+            </h1>
+          </div>
+          <p style="color: #64748B; font-size: 17px; margin: 0; font-weight: 500;">
+            Discover and vote for <strong style="color: #667eea; font-size: 18px;"><%= @total_count %></strong> amazing events
+          </p>
+        </div>
+
+        <!-- Right: Actions -->
+        <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+          <%= link_to sync_events_path, style: "display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 14px 28px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 16px; transition: all 0.3s; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);" do %>
+            <span style="font-size: 20px;">🔄</span>
+            <span>Sync Events</span>
+          <% end %>
+
+          <% if clerk_authenticated? %>
+            <div style="display: flex; align-items: center; gap: 16px; background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%); border: 2px solid #86EFAC; padding: 14px 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(34, 197, 94, 0.1);">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="width: 10px; height: 10px; background: #22C55E; border-radius: 50%; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);"></span>
+                <span style="color: #15803D; font-weight: 700; font-size: 16px;"><%= current_user_name %></span>
+              </div>
+              <%= link_to "Sign Out", sign_out_path, style: "color: #64748B; font-size: 15px; font-weight: 700; text-decoration: none; transition: color 0.3s;" %>
+            </div>
+          <% else %>
+            <div style="display: flex; gap: 12px;">
+              <%= link_to "🔐 Sign In", sign_in_path, style: "background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 14px 28px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 16px; transition: all 0.3s; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);" %>
+              <%= link_to "🧪 Demo", sign_in_test_path, style: "background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: white; padding: 14px 28px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 16px; transition: all 0.3s; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
     </div>
   </div>
 
-  <% if flash[:notice] %>
-    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-      <%= flash[:notice] %>
-    </div>
-  <% end %>
+  <!-- Main Content -->
+  <div style="max-width: 1920px; margin: 0 auto; padding: 48px 60px 80px;">
+    <!-- Flash Messages -->
+    <% if flash[:notice] %>
+      <div style="background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%); border: 2px solid #86EFAC; color: #15803D; padding: 20px 24px; border-radius: 16px; margin-bottom: 32px; display: flex; align-items: center; gap: 14px; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.1);">
+        <span style="font-size: 24px;">✓</span>
+        <span style="font-weight: 600; font-size: 16px;"><%= flash[:notice] %></span>
+      </div>
+    <% end %>
+    <% if flash[:alert] %>
+      <div style="background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%); border: 2px solid #FCA5A5; color: #991B1B; padding: 20px 24px; border-radius: 16px; margin-bottom: 32px; display: flex; align-items: center; gap: 14px; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);">
+        <span style="font-size: 24px;">⚠</span>
+        <span style="font-weight: 600; font-size: 16px;"><%= flash[:alert] %></span>
+      </div>
+    <% end %>
 
-  <% if flash[:alert] %>
-    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-      <%= flash[:alert] %>
-    </div>
-  <% end %>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    <% @events.each do |event| %>
-      <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
-        <% if event.image_url.present? %>
-          <%= image_tag event.image_url, alt: event.title, class: "w-full h-48 object-cover" %>
-        <% else %>
-          <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
-            <span class="text-gray-400 text-lg">No Image</span>
+    <!-- Filters Bar -->
+    <div style="background: white; border: 2px solid #E2E8F0; border-radius: 16px; padding: 32px; margin-bottom: 36px; box-shadow: 0 4px 16px rgba(0,0,0,0.04);">
+      <%= form_with url: events_path, method: :get, local: true, html: { style: "margin: 0;" } do |f| %>
+        <div style="display: grid; grid-template-columns: 2.5fr 1.2fr 1.5fr 1fr auto; gap: 20px; align-items: end;">
+          <!-- Search -->
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 800; color: #475569; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.8px;">
+              🔍 Search
+            </label>
+            <%= f.text_field :search, value: @search, placeholder: "Search events by name or description...", style: "width: 100%; padding: 14px 18px; border: 2px solid #E2E8F0; border-radius: 10px; font-size: 15px; transition: all 0.2s; outline: none; font-weight: 500;" %>
           </div>
-        <% end %>
 
-        <div class="p-6">
-          <h3 class="font-bold text-xl mb-2"><%= event.title %></h3>
-          <p class="text-gray-700 text-sm mb-4 line-clamp-3"><%= event.description %></p>
-          <p class="text-sm text-gray-600 mb-4">
-            <strong>Date:</strong> <%= event.start_date.strftime("%B %d, %Y at %I:%M %p") %>
-          </p>
+          <!-- Filter -->
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 800; color: #475569; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.8px;">
+              🎯 Filter
+            </label>
+            <%= f.select :filter, [
+              ["All Events", "all"],
+              ["Upcoming", "upcoming"],
+              ["Past", "past"],
+              ["Popular", "popular"],
+              ["Trending", "trending"]
+            ], { selected: @filter }, style: "width: 100%; padding: 14px 18px; border: 2px solid #E2E8F0; border-radius: 10px; font-size: 15px; background: white; transition: all 0.2s; font-weight: 500; cursor: pointer;" %>
+          </div>
 
-          <div class="border-t pt-4">
-            <div class="flex justify-between items-center mb-3">
-              <div>
-                <p class="text-sm font-semibold">Total Votes: <%= event.total_votes %></p>
-                <p class="text-xs text-gray-600">
-                  👍 <%= event.upvotes_count %> | 👎 <%= event.downvotes_count %>
-                </p>
-              </div>
-            </div>
+          <!-- Sort -->
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 800; color: #475569; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.8px;">
+              📊 Sort
+            </label>
+            <%= f.select :sort, [
+              ["Date (Earliest)", "date_asc"],
+              ["Date (Latest)", "date_desc"],
+              ["Most Votes", "votes_desc"],
+              ["Least Votes", "votes_asc"],
+              ["A-Z", "title_asc"],
+              ["Z-A", "title_desc"]
+            ], { selected: @sort }, style: "width: 100%; padding: 14px 18px; border: 2px solid #E2E8F0; border-radius: 10px; font-size: 15px; background: white; transition: all 0.2s; font-weight: 500; cursor: pointer;" %>
+          </div>
 
-            <% if clerk_authenticated? %>
-              <div class="flex gap-2">
-                <%= button_to votes_path(event_id: event.id, vote_type: "upvote"), method: :post, class: "flex-1 bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" do %>
-                  👍 Upvote
-                <% end %>
-                <%= button_to votes_path(event_id: event.id, vote_type: "downvote"), method: :post, class: "flex-1 bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" do %>
-                  👎 Downvote
-                <% end %>
-              </div>
-            <% else %>
-              <p class="text-center text-gray-600 italic py-2">Sign in to vote</p>
-            <% end %>
+          <!-- View -->
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 800; color: #475569; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.8px;">
+              👁️ View
+            </label>
+            <%= f.select :view, [
+              ["Cards", "cards"],
+              ["Table", "table"]
+            ], { selected: @view_mode }, style: "width: 100%; padding: 14px 18px; border: 2px solid #E2E8F0; border-radius: 10px; font-size: 15px; background: white; transition: all 0.2s; font-weight: 500; cursor: pointer;" %>
+          </div>
+
+          <!-- Apply -->
+          <div>
+            <%= f.submit "Apply", style: "background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 14px 32px; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 16px; transition: all 0.3s; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);" %>
           </div>
         </div>
+      <% end %>
+    </div>
+
+    <!-- Results & Pagination -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 24px;">
+      <div style="color: #64748B; font-size: 17px; font-weight: 600;">
+        Showing <strong style="color: #667eea; font-size: 18px;"><%= @showing_from %></strong> to <strong style="color: #667eea; font-size: 18px;"><%= @showing_to %></strong> of <strong style="color: #0F172A; font-size: 18px;"><%= @total_count %></strong> events
+      </div>
+
+      <% if @total_pages > 1 %>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <!-- Previous -->
+          <% if @page > 1 %>
+            <%= link_to "← Prev", events_path(page: @page - 1, view: @view_mode, sort: @sort, filter: @filter, search: @search), style: "background: white; color: #667eea; padding: 12px 20px; border: 2px solid #E2E8F0; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 700; transition: all 0.3s; box-shadow: 0 2px 6px rgba(0,0,0,0.05);" %>
+          <% else %>
+            <span style="background: #F8FAFC; color: #94A3B8; padding: 12px 20px; border: 2px solid #E2E8F0; border-radius: 10px; font-size: 15px; font-weight: 700;">← Prev</span>
+          <% end %>
+
+          <!-- Pages -->
+          <% start_page = [@page - 2, 1].max %>
+          <% end_page = [start_page + 4, @total_pages].min %>
+          <% start_page = [end_page - 4, 1].max if end_page - start_page < 4 %>
+
+          <% (start_page..end_page).each do |page_num| %>
+            <% if page_num == @page %>
+              <span style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 18px; border-radius: 10px; font-size: 15px; font-weight: 800; min-width: 48px; text-align: center; display: inline-block; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);">
+                <%= page_num %>
+              </span>
+            <% else %>
+              <%= link_to page_num, events_path(page: page_num, view: @view_mode, sort: @sort, filter: @filter, search: @search), style: "background: white; color: #475569; padding: 12px 18px; border: 2px solid #E2E8F0; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 700; min-width: 48px; text-align: center; display: inline-block; transition: all 0.3s; box-shadow: 0 2px 6px rgba(0,0,0,0.05);" %>
+            <% end %>
+          <% end %>
+
+          <!-- Next -->
+          <% if @page < @total_pages %>
+            <%= link_to "Next →", events_path(page: @page + 1, view: @view_mode, sort: @sort, filter: @filter, search: @search), style: "background: white; color: #667eea; padding: 12px 20px; border: 2px solid #E2E8F0; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 700; transition: all 0.3s; box-shadow: 0 2px 6px rgba(0,0,0,0.05);" %>
+          <% else %>
+            <span style="background: #F8FAFC; color: #94A3B8; padding: 12px 20px; border: 2px solid #E2E8F0; border-radius: 10px; font-size: 15px; font-weight: 700;">Next →</span>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Events Grid/Table -->
+    <% if @view_mode == "table" %>
+      <%= render "table_view" %>
+    <% else %>
+      <%= render "card_view" %>
+    <% end %>
+
+    <!-- Bottom Pagination -->
+    <% if @total_pages > 1 %>
+      <div style="display: flex; justify-content: center; margin-top: 56px; gap: 16px; align-items: center;">
+        <% if @page > 1 %>
+          <%= link_to "← Previous", events_path(page: @page - 1, view: @view_mode, sort: @sort, filter: @filter, search: @search), style: "background: white; color: #667eea; padding: 16px 32px; border: 2px solid #E2E8F0; border-radius: 12px; text-decoration: none; font-size: 16px; font-weight: 800; transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.05);" %>
+        <% end %>
+
+        <span style="background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%); padding: 16px 32px; border: 2px solid #E2E8F0; border-radius: 12px; font-size: 16px; color: #475569; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+          Page <strong style="color: #667eea; font-size: 18px;"><%= @page %></strong> of <strong style="color: #0F172A; font-size: 18px;"><%= @total_pages %></strong>
+        </span>
+
+        <% if @page < @total_pages %>
+          <%= link_to "Next →", events_path(page: @page + 1, view: @view_mode, sort: @sort, filter: @filter, search: @search), style: "background: white; color: #667eea; padding: 16px 32px; border: 2px solid #E2E8F0; border-radius: 12px; text-decoration: none; font-size: 16px; font-weight: 800; transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.05);" %>
+        <% end %>
       </div>
     <% end %>
   </div>
 
-  <% if @events.empty? %>
-    <div class="text-center py-12">
-      <p class="text-gray-600 text-lg mb-4">No events found. Click "Sync Events" to fetch events from Billetto API.</p>
-    </div>
-  <% end %>
+  <!-- Footer -->
+  <div style="background: white; border-top: 2px solid #E2E8F0; padding: 36px 0; text-align: center; margin-top: 60px; box-shadow: 0 -2px 8px rgba(0,0,0,0.02);">
+    <p style="color: #64748B; font-size: 16px; margin: 0; font-weight: 500;">
+      Built with ❤️ using <strong style="color: #667eea; font-weight: 700;">Rails Event Store</strong> & <strong style="color: #667eea; font-weight: 700;">Event-Driven Architecture</strong>
+    </p>
+  </div>
 </div>
+
+<style>
+  /* Input Focus States */
+  input[type="text"]:focus,
+  select:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15) !important;
+    transform: translateY(-2px);
+  }
+
+  /* Button Hovers */
+  input[type="submit"]:hover,
+  a[href*="sync_events"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4) !important;
+  }
+
+  a[href*="sign_in"]:hover,
+  a[href*="sign_in_test"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4) !important;
+  }
+
+  a[href*="sign_out"]:hover {
+    color: #0F172A !important;
+  }
+
+  a[href*="page"]:hover {
+    background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%) !important;
+    border-color: #667eea !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.2) !important;
+  }
+
+  /* Smooth Transitions */
+  input, select, button, a {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Responsive */
+  @media (max-width: 1200px) {
+    div[style*="grid-template-columns: 2.5fr"] {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 16px !important;
+    }
+
+    div[style*="grid-template-columns: 2.5fr"] > div:last-child {
+      grid-column: span 2;
+    }
+
+    div[style*="padding: 32px 60px"],
+    div[style*="padding: 48px 60px 80px"] {
+      padding-left: 40px !important;
+      padding-right: 40px !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    div[style*="padding: 32px 60px"],
+    div[style*="padding: 48px 60px 80px"] {
+      padding-left: 24px !important;
+      padding-right: 24px !important;
+      padding-top: 32px !important;
+      padding-bottom: 48px !important;
+    }
+
+    div[style*="grid-template-columns: 2.5fr"] {
+      grid-template-columns: 1fr !important;
+    }
+
+    div[style*="grid-template-columns: 2.5fr"] > div:last-child {
+      grid-column: span 1 !important;
+    }
+
+    div[style*="display: flex; gap: 10px"] {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: 30px !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    h1 {
+      font-size: 26px !important;
+    }
+
+    input[type="text"],
+    select {
+      font-size: 16px !important;
+    }
+  }
+</style>
