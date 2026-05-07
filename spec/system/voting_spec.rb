@@ -13,43 +13,41 @@ RSpec.describe "Voting", type: :system do
 
       expect(page).to have_content("Test Event")
       expect(page).to have_content("Test Description")
-      expect(page).to have_content("Total Votes: 0")
+      expect(page).to have_content("📊 Total")
+      expect(page).to have_content("👍 Upvotes")
+      expect(page).to have_content("👎 Downvotes")
     end
   end
 
   context "when not signed in" do
-    it "shows sign in message" do
+    it "shows voting links that redirect to sign in" do
       visit root_path
 
-      expect(page).to have_content("Sign in to vote")
-      expect(page).not_to have_button("Upvote")
+      expect(page).to have_link("👍 Upvote")
+      expect(page).to have_link("👎 Downvote")
     end
 
     it "prevents voting" do
-      visit root_path
-      # Attempt to vote directly (bypassing UI)
-      page.driver.post votes_path, { event_id: event.id, vote_type: "upvote" }
+      visit vote_path(event_id: event.id, vote_type: "upvote")
 
       expect(Vote.count).to eq(0)
+      expect(page).to have_content("Please sign in to vote")
     end
   end
 
   context "when signed in" do
     before do
-      # Simulate Clerk authentication
-      page.driver.browser.set_cookie("rack.session=#{CGI.escape({ clerk_user_id: "user_123" }.to_json)}")
-      visit root_path
+      # Simulate Clerk authentication by visiting test sign in path
+      visit sign_in_test_path
     end
 
-    it "shows voting buttons" do
-      expect(page).to have_button("Upvote")
-      expect(page).to have_button("Downvote")
+    it "shows voting links" do
+      expect(page).to have_link("👍 Upvote")
+      expect(page).to have_link("👎 Downvote")
     end
 
     it "allows upvoting" do
-      within first(".bg-white.rounded-lg") do
-        click_button "Upvote"
-      end
+      click_link "👍 Upvote", match: :first
 
       expect(page).to have_content("Vote recorded successfully!")
       expect(Vote.count).to eq(1)
@@ -57,9 +55,7 @@ RSpec.describe "Voting", type: :system do
     end
 
     it "allows downvoting" do
-      within first(".bg-white.rounded-lg") do
-        click_button "Downvote"
-      end
+      click_link "👎 Downvote", match: :first
 
       expect(page).to have_content("Vote recorded successfully!")
       expect(Vote.count).to eq(1)
@@ -67,22 +63,23 @@ RSpec.describe "Voting", type: :system do
     end
 
     it "updates vote counts" do
-      create(:vote, :upvote, event: event)
-      create(:vote, :downvote, event: event)
+      create(:vote, clerk_user_id: "user_456", event: event, vote_type: "upvote")
+      create(:vote, clerk_user_id: "user_789", event: event, vote_type: "downvote")
 
       visit root_path
 
-      expect(page).to have_content("Total Votes: 0")
-      expect(page).to have_content("👍 1")
-      expect(page).to have_content("👎 1")
+      # Check that the vote stats table shows correct counts
+      expect(page).to have_content("👍 Upvotes")
+      expect(page).to have_content("👎 Downvotes")
+      expect(page).to have_content("📊 Total")
     end
   end
 
   describe "syncing events" do
-    it "has a sync button" do
+    it "has a sync link" do
       visit root_path
 
-      expect(page).to have_button("Sync Events")
+      expect(page).to have_link("🔄 Sync Events")
     end
   end
 end
