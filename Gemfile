@@ -41,7 +41,7 @@ gem "thruster", require: false
 # gem "image_processing", "~> 1.2"
 
 # Rails Event Store for event-driven architecture
-gem "rails_event_store", "~> 2.15"
+gem "rails_event_store", "~> 2.19"
 
 # HTTP client for external API integration
 gem "httparty", "~> 0.22"
